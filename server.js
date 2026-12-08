@@ -15,7 +15,7 @@ const MONGODB_URI = process.env.MONGODB_URI;
 const MONGODB_DB = process.env.MONGODB_DB || "techly";
 const JWT_SECRET = process.env.JWT_SECRET;
 const COOKIE_SECURE = process.env.COOKIE_SECURE !== "false";
-const FEE = 999;
+const FEE = 1999; // saved on each application, so earlier ₹999 registrations keep their fee
 const SESSION_HOURS = 12;
 const COOKIE = "techly_admin";
 const DUMMY_HASH = bcrypt.hashSync(crypto.randomBytes(16).toString("hex"), 12);
@@ -175,7 +175,7 @@ app.post("/api/applications", (req, res, next) => {
 
 const studentView = a => ({
   admissionId: a.admissionId, fullName: a.fullName, mobile: a.mobile, whatsapp: a.whatsapp, email: a.email, mode: a.mode,
-  joiningDate: a.joiningDate, paymentDate: a.paymentDate, utr: a.utr, paymentStatus: a.paymentStatus, admissionStatus: a.admissionStatus
+  joiningDate: a.joiningDate, paymentDate: a.paymentDate, utr: a.utr, fee: a.fee, paymentStatus: a.paymentStatus, admissionStatus: a.admissionStatus
 });
 
 /* Students check their own status with Admission ID + mobile. */

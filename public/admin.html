@@ -129,7 +129,8 @@ const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`
 const TODAY = new Date(Date.now() + 330 * 60e3).toISOString().slice(0, 10); // India date (UTC+5:30), same as the server
 const fmtDay = s => { if (!s) return "—"; const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}); };
 const fmtDate = ts => { if (!ts) return "—"; const d=new Date(ts); return `${fmtDay(ymd(d))}, ${d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}`; };
-const FEE = 999;
+const FEE = 1999;
+const feeOf = a => a.fee || FEE; // each application stores the fee it was paid at
 const phoneOk = v => /^[6-9]\d{9}$/.test(v);
 
 /* ---------- API ---------- */
@@ -202,7 +203,7 @@ function renderAdmin(){
   const tot=apps.length, paid=apps.filter(a=>a.paymentStatus==="verified").length, pend=apps.filter(a=>a.paymentStatus==="pending").length;
   const on=apps.filter(a=>a.mode==="Online").length, off=apps.filter(a=>a.mode==="Offline").length;
   $("#kpis").innerHTML = `
-    <div class="kpi"><div class="k">Total registrations</div><div class="v">${tot}</div><div class="s">₹${(paid*FEE).toLocaleString("en-IN")} verified collections</div></div>
+    <div class="kpi"><div class="k">Total registrations</div><div class="v">${tot}</div><div class="s">₹${apps.filter(a=>a.paymentStatus==="verified").reduce((s,a)=>s+feeOf(a),0).toLocaleString("en-IN")} verified collections</div></div>
     <div class="kpi ok"><div class="k">Paid students</div><div class="v">${paid}</div></div>
     <div class="kpi warn"><div class="k">Pending verification</div><div class="v">${pend}</div></div>
     <div class="kpi"><div class="k">Online</div><div class="v">${on}</div></div>
@@ -239,7 +240,7 @@ addEventListener("keydown", e => { if (e.key==="Escape") closeDrawer(); });
 function openDrawer(id){
   const a = apps.find(x => x.id === id); if (!a) return;
   const dr = $("#drawer");
-  const confirmMsg = `Hi ${a.fullName}, your admission to TECHLY AI × SI Master Class is confirmed. Admission ID: ${a.admissionId}. Payment of ₹999 (UTR ${a.utr}, paid ${fmtDay(a.paymentDate)}) verified. Your joining date is ${fmtDay(a.joiningDate)}. – TECHLY`;
+  const confirmMsg = `Hi ${a.fullName}, your admission to TECHLY AI × SI Master Class is confirmed. Admission ID: ${a.admissionId}. Payment of ₹${feeOf(a).toLocaleString("en-IN")} (UTR ${a.utr}, paid ${fmtDay(a.paymentDate)}) verified. Your joining date is ${fmtDay(a.joiningDate)}. – TECHLY`;
   const shot = a.hasScreenshot ? `/api/admin/applications/${encodeURIComponent(a.id)}/screenshot` : "";
   dr.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
@@ -294,7 +295,7 @@ $("#exportBtn").onclick = async () => {
   if (!list.length) { toast("No students to export"); return; }
   try {
     const X = await loadXLSX();
-    const rows = list.map(a => ({"Admission ID":a.admissionId,"Full Name":a.fullName,"Mobile":a.mobile,"WhatsApp":a.whatsapp,"Email":a.email,"Age":a.age,"Gender":a.gender,"City / District":a.city,"Qualification":a.qualification,"College / Company":a.org,"Profession":a.profession,"Learning Mode":a.mode,"Joining Date":fmtDay(a.joiningDate),"Why AI":a.why,"Fee (₹)":FEE,"UTR / Transaction ID":a.utr,"Payment Date":fmtDay(a.paymentDate),"Payment Status":PILL[a.paymentStatus],"Admission Status":PILL[a.admissionStatus],"Verified By":a.verifiedBy||"","Applied On":fmtDate(a.createdAt)}));
+    const rows = list.map(a => ({"Admission ID":a.admissionId,"Full Name":a.fullName,"Mobile":a.mobile,"WhatsApp":a.whatsapp,"Email":a.email,"Age":a.age,"Gender":a.gender,"City / District":a.city,"Qualification":a.qualification,"College / Company":a.org,"Profession":a.profession,"Learning Mode":a.mode,"Joining Date":fmtDay(a.joiningDate),"Why AI":a.why,"Fee (₹)":feeOf(a),"UTR / Transaction ID":a.utr,"Payment Date":fmtDay(a.paymentDate),"Payment Status":PILL[a.paymentStatus],"Admission Status":PILL[a.admissionStatus],"Verified By":a.verifiedBy||"","Applied On":fmtDate(a.createdAt)}));
     const ws = X.utils.json_to_sheet(rows); ws["!cols"] = Object.keys(rows[0]).map(k=>({wch:Math.max(13,k.length+2)}));
     const wb = X.utils.book_new(); X.utils.book_append_sheet(wb, ws, "Students");
     X.writeFile(wb, `TECHLY-AIxSI-students-${TODAY}.xlsx`);
