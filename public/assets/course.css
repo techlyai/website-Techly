@@ -121,6 +121,7 @@ section.block{padding-block:84px}
 .tool b{position:absolute;left:14px;top:50%;transform:translateY(-50%);font:700 13px var(--mono);color:var(--cyan);width:32px;height:32px;border-radius:8px;display:grid;place-items:center;background:rgba(14,159,194,.08);border:1px solid rgba(14,159,194,.3)}
 .tool.named b{color:var(--magenta);background:rgba(192,38,211,.07);border-color:rgba(192,38,211,.3)}
 .tool.lit{border-color:var(--violet);box-shadow:0 0 0 4px rgba(124,77,255,.12)}
+.tool-logo{flex:none;width:24px;height:24px;object-fit:contain;margin-right:10px;border-radius:6px}
 .tools-key{display:flex;gap:18px;flex-wrap:wrap;margin-top:16px;font-size:13px;color:var(--muted)}
 .tools-key i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 @media (max-width:900px){.tools{grid-template-columns:repeat(2,1fr)}}

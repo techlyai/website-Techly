@@ -10,7 +10,7 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@600&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
-<link rel="stylesheet" href="/assets/course.css">
+<link rel="stylesheet" href="/assets/course.css?v=2">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><clipPath id="techly-clip"><circle cx="40" cy="40" r="40"/></clipPath><symbol id="techly-mark" viewBox="0 0 123 80"><circle cx="40" cy="40" r="40" fill="#0EA5E9"/><circle cx="82.5" cy="40" r="40" fill="#6366F1"/><circle cx="82.5" cy="40" r="40" fill="#FFFFFF" clip-path="url(#techly-clip)"/></symbol></defs></svg>
@@ -304,7 +304,9 @@ const highlights = [
 ];
 $("#hl-grid").innerHTML = highlights.map(([k,t,d],i) => `<div class="hl${i===8?' feat':''}"><div class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ic[k]}</svg></div><div><h3>${t}</h3><p>${d}</p></div></div>`).join("");
 const tools = ["ChatGPT (GPT)","Claude AI","Google Gemini","Lovable AI","ElevenLabs","Nano Banana","Google Flow","Google Antigravity","Perplexity AI","Microsoft Copilot","AI Image Generation Tools","AI Video Generation Tools","AI Website Development Tools","AI Coding Assistants","AI Voice Generation Tools","AI Presentation Tools","AI Automation Tools","AI Research Tools","AI Content Creation Tools","AI Productivity Tools"];
-$("#tools-grid").innerHTML = tools.map((t,i)=>`<div class="tool${i<10?' named':''}" data-i="${i}"><b>${String(i+1).padStart(2,"0")}</b>${t}</div>`).join("");
+// Official icons for the ten named platforms (self-hosted in /assets/tools); categories have none.
+const logos = ["chatgpt.svg","claude.svg","gemini.png","lovable.svg","elevenlabs.svg","nano-banana.svg","flow.png","antigravity.svg","perplexity.svg","copilot.png"];
+$("#tools-grid").innerHTML = tools.map((t,i)=>`<div class="tool${i<10?' named':''}" data-i="${i}"><b>${String(i+1).padStart(2,"0")}</b>${logos[i]?`<img class="tool-logo" src="/assets/tools/${logos[i]}" alt="" width="24" height="24" loading="lazy" decoding="async">`:""}${t}</div>`).join("");
 
 /* ---------- neural network canvases (pulses travel along links) ---------- */
 function neural(canvas, density){
