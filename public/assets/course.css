@@ -41,8 +41,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 nav.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;padding-block:12px}
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none}
 .mark{display:block;flex:none}
-.wordmark{font:600 22px/1 var(--brand);letter-spacing:0;color:var(--navy)}
-.wordmark span{color:var(--indigo)}
+svg.wordmark{display:block;flex:none} /* outlined TechlyAi wordmark, sized by its width/height attributes */
 .logo-stack{display:flex;flex-direction:column;align-items:center;gap:14px}
 .logo-mark{width:30px;height:30px;border-radius:9px;background:conic-gradient(from 210deg,var(--cyan),var(--blue),var(--violet),var(--magenta),var(--cyan));display:grid;place-items:center;font:800 14px var(--mono);color:#fff;animation:spin-hue 8s linear infinite}
 @keyframes spin-hue{to{filter:hue-rotate(360deg)}}
