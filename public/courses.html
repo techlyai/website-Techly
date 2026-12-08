@@ -260,7 +260,7 @@
 <footer><div class="wrap"><span style="display:flex;align-items:center;gap:10px"><svg class="mark" width="34" height="22" viewBox="0 0 123 80" aria-hidden="true"><use href="#techly-mark"/></svg><span class="wordmark" style="font-size:17px">Tech<span>ly</span></span><span>© 2026 · AI × SI Master Class</span></span><span>Admissions confirmed after payment verification · <a href="/">techlyai.in</a></span></div></footer>
 <div class="toast" id="toast" hidden></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" integrity="sha512-CNgIRecGo7nphbeZ04Sc13ka07paqdeTu0WR1IM4kNcpmBAUSHSQX0FslNhTDadL4O5SAGapGt4FodqL8My0mA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
 <script>
 (() => {
 const $ = s => document.querySelector(s);
@@ -273,7 +273,7 @@ const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
 /* ---------- dates ---------- */
 const pad = n => String(n).padStart(2,"0");
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const TODAY = ymd(new Date());
+const TODAY = new Date(Date.now() + 330 * 60e3).toISOString().slice(0, 10); // India date (UTC+5:30), same as the server
 const fmtDay = s => { if (!s) return "—"; const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}); };
 const fmtDate = ts => { const d=new Date(ts); return `${fmtDay(ymd(d))}, ${d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}`; };
 $("#joiningDate").min = TODAY;

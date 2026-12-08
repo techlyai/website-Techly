@@ -33,15 +33,18 @@ let dbReady = false;
 
 /* ---------- helpers ---------- */
 const pad = n => String(n).padStart(2, "0");
-const today = () => { const d = new Date(); return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; };
+// The container clock is UTC; students and admins are in India (UTC+5:30, no DST).
+// Date checks must use the India date, or payments made 00:00-05:30 IST look "in the future".
+const istNow = () => new Date(Date.now() + 330 * 60e3);
+const today = () => istNow().toISOString().slice(0, 10);
 const isDate = s => typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s);
 const str = (v, max = 200) => (typeof v === "string" ? v.trim().slice(0, max) : "");
 const phoneOk = v => /^[6-9]\d{9}$/.test(v);
 const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v);
 const newAdmissionId = () => {
-  const d = new Date();
+  const d = istNow();
   const r = crypto.randomBytes(3).toString("hex").toUpperCase().slice(0, 4);
-  return `TAI-${String(d.getFullYear()).slice(2)}${pad(d.getMonth() + 1)}-${r}`;
+  return `TAI-${String(d.getUTCFullYear()).slice(2)}${pad(d.getUTCMonth() + 1)}-${r}`;
 };
 const oid = id => { try { return new ObjectId(String(id)); } catch { return null; } };
 const asyncH = fn => (req, res, next) => Promise.resolve(fn(req, res, next)).catch(next);
@@ -74,6 +77,8 @@ app.use((req, res, next) => {
   res.set("X-Content-Type-Options", "nosniff");
   res.set("Referrer-Policy", "strict-origin-when-cross-origin");
   res.set("X-Frame-Options", "SAMEORIGIN");
+  // Behind Traefik, req.secure comes from X-Forwarded-Proto (trust proxy is on).
+  if (req.secure) res.set("Strict-Transport-Security", "max-age=31536000");
   next();
 });
 app.use(express.json({ limit: "100kb" }));

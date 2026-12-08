@@ -126,7 +126,7 @@ const toast = m => { const t=$("#toast"); t.textContent=m; t.hidden=false; clear
 const copy = async text => { try { await navigator.clipboard.writeText(text); toast("Copied"); } catch { toast("Couldn't copy"); } };
 const pad = n => String(n).padStart(2,"0");
 const ymd = d => `${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
-const TODAY = ymd(new Date());
+const TODAY = new Date(Date.now() + 330 * 60e3).toISOString().slice(0, 10); // India date (UTC+5:30), same as the server
 const fmtDay = s => { if (!s) return "—"; const [y,m,d] = s.split("-").map(Number); return new Date(y,m-1,d).toLocaleDateString("en-IN",{day:"2-digit",month:"short",year:"numeric"}); };
 const fmtDate = ts => { if (!ts) return "—"; const d=new Date(ts); return `${fmtDay(ymd(d))}, ${d.toLocaleTimeString("en-IN",{hour:"2-digit",minute:"2-digit"})}`; };
 const FEE = 999;
@@ -286,7 +286,7 @@ function openDrawer(id){
 /* ---------- Excel ---------- */
 async function loadXLSX(){
   if (window.XLSX) return window.XLSX;
-  await new Promise((res,rej) => { const s=document.createElement("script"); s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
+  await new Promise((res,rej) => { const s=document.createElement("script"); s.src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"; s.integrity="sha512-r22gChDnGvBylk90+2e/ycr3RVrDi8DIOkIGNhJlKfuyQM4tIRAI062MaV8sfjQKYVGjOBaZBOA87z+IhZE9DA=="; s.crossOrigin="anonymous"; s.referrerPolicy="no-referrer"; s.onload=res; s.onerror=rej; document.head.appendChild(s); });
   return window.XLSX;
 }
 $("#exportBtn").onclick = async () => {
